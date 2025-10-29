@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <style>
+        body {
+            background: rgb(189, 155, 211);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+        }
+        .timer, .date-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .box {
+            background: rgb(88, 48, 48);
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(61, 60, 60, 0.5);
+        }
+        .box span {
+            font-size: 50px;
+            font-weight: bold;
+            display: block;
+        }
+        .label {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        @media screen and (max-width: 700px) {
+            .box span {
+                font-size: 30px;
+            }
+            .box {
+                padding: 15px 25px;
+            }
+            .timer, .date-container {
+                gap: 10px;
+            }
+            .label {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="date-container">
+    <div class="box">
+        <span id="day">00</span>
+        <div class="label">DATE</div>
+    </div>
+    <div class="box">
+        <span id="month">00</span>
+        <div class="label">MONTH</div>
+    </div>
+    <div class="box">
+        <span id="year">0000</span>
+        <div class="label">YEAR</div>
+    </div>
+
+    <div class="timer">
+        <div class="box">
+            <span id="days">00</span>
+            <div class="label">DAY(S)</div>
+        </div>
+        <div class="box">
+            <span id="hours">00</span>
+            <div class="label">HOUR(S)</div>
+        </div>
+        <div class="box">
+            <span id="minutes">00</span>
+            <div class="label">MINUTE(S)</div>
+        </div>
+        <div class="box">
+            <span id="seconds">00</span>
+            <div class="label">SECOND(S)</div>
+        </div>
+        <div class="box">
+            <span id="milliseconds">000</span>
+            <div class="label">MILLISECOND(S)</div>
+        </div>
+    </div>
+    
+
+    <script>
+        function startCountdown(endTime) {
+            function updateCountdown() {
+                const now = new Date();
+                const distance = endTime - now.getTime();
+
+                if (distance < 0) {
+                    clearInterval(interval);
+                    document.querySelector('.timer').innerHTML = "Countdown Ended";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                const milliseconds = distance % 1000;
+                
+                
+                document.getElementById("day").textContent = now.getDate().toString().padStart(2, '0');
+                document.getElementById("month").textContent = (now.getMonth() + 1).toString().padStart(2, '0');
+                document.getElementById("year").textContent = now.getFullYear();
+
+                document.getElementById("days").textContent = days.toString().padStart(2, '0');
+                document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+                document.getElementById("milliseconds").textContent = milliseconds.toString().padStart(3, '0');
+               }
+
+            updateCountdown();
+            const interval = setInterval(updateCountdown, 10);
+        }
+
+        const endDate = new Date("March 17, 2025 12:00:00").getTime();
+        startCountdown(endDate);
+    </script>
+</body>
+</html>
